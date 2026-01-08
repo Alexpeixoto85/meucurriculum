@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - José Alex Peixoto de Assis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --light-text: #7f8c8d;
+            --border-color: #ddd;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .resume-container {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent-color);
+        }
+        
+        .name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--light-color);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        .contact-item i {
+            color: var(--accent-color);
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px;
+        }
+        
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .right-column {
+            flex: 1.5;
+            min-width: 300px;
+            padding-left: 30px;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--secondary-color);
+        }
+        
+        /* Experience and Education Items */
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+        
+        .item-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .item-subtitle {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .item-period {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .item-description {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+        }
+        
+        .skill-category h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .skill-name {
+            font-size: 1rem;
+        }
+        
+        .skill-level {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .skill-level i {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Objective Section */
+        .objective-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                padding: 25px;
+            }
+            
+            .left-column, .right-column {
+                padding: 0;
+                border: none;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .contact-info {
+                gap: 15px;
+            }
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .footer {
+                display: none;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+        
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="name">JOSÉ ALEX PEIXOTO DE ASSIS</h1>
+            <p class="title">Estudante de Direito | Administrador | Especialista em Office</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Faculdade Raimundo Marinho - 3º Período Direito</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Administração | Gerência | Eventos</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Office Avançado | IA | Programação Web</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Objective -->
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-bullseye"></i>
+                        OBJETIVO
+                    </h2>
+                    <div class="objective-text">
+                        <p>Estou à disposição para contribuir com minhas habilidades em administração, conhecimento jurídico, domínio de ferramentas Office, inteligência artificial e programação web para o crescimento e desenvolvimento da empresa, aplicando minha proatividade e experiência gerencial.</p>
+                    </div>
+                </section>
+                
+                <!-- Skills -->
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-tools"></i>
+                        HABILIDADES TÉCNICAS
+                    </h2>
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <h4>Pacote Office</h4>
+                            <ul class="skill-list">
+                                <li>
+                                    <span class="skill-name">Excel Avançado</span>
+                                    <span class="skill-level">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="skill-name">Word & PowerPoint</span>
+                                    <span class="skill-level">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="skill-name">Ferramentas Office</span>
+                                    <span class="skill-level">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4>Tecnologia</h4>
+                            <ul class="skill-list">
+                                <li>
+                                    <span class="skill-name">Inteligência Artificial</span>
+                                    <span class="skill-level">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="skill-name">Programação Web</span>
+                                    <span class="skill-level">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4>Competências Pessoais</h4>
+                            <ul class="skill-list">
+                                <li>Proatividade</li>
+                                <li>Gestão de Equipes</li>
+                                <li>Resolução de Problemas</li>
+                                <li>Comunicação Eficaz</li>
+                                <li>Organização</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Education -->
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        FORMAÇÃO ACADÊMICA
+                    </h2>
+                    
+                    <div class="timeline-item">
+                        <h3 class="item-title">Bacharelado em Direito</h3>
+                        <p class="item-subtitle">Faculdade Raimundo Marinho</p>
+                        <p class="item-period">Cursando (3º Período)</p>
+                        <p class="item-description">Estudante do terceiro período com foco em direito empresarial, contratos e legislação corporativa.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="item-title">Bacharelado em Administração</h3>
+                        <p class="item-subtitle">Formação Concluída</p>
+                        <p class="item-period">Concluído</p>
+                        <p class="item-description">Formação completa em administração com conhecimentos em gestão, finanças, recursos humanos e estratégia empresarial.</p>
+                    </div>
+                </section>
+                
+                <!-- Experience -->
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-briefcase"></i>
+                        EXPERIÊNCIA PROFISSIONAL
+                    </h2>
+                    
+                    <div class="timeline-item">
+                        <h3 class="item-title">Gerente</h3>
+                        <p class="item-subtitle">Empresas Diversas (2 empresas)</p>
+                        <p class="item-period">Período anterior</p>
+                        <p class="item-description">Responsável pela gestão de equipes, operações, planejamento estratégico e resultados. Desenvolvimento de processos otimizados e liderança de projetos.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="item-title">DJ e Locador de Equipamentos</h3>
+                        <p class="item-subtitle">Mercado de Eventos</p>
+                        <p class="item-period">Atualmente</p>
+                        <p class="item-description">Atuação como profissional autônomo no mercado de eventos, combinando habilidades técnicas com gestão de negócio próprio. Responsável pela operação de equipamentos de som, iluminação e entretenimento.</p>
+                    </div>
+                </section>
+                
+                <!-- Complementary Info -->
+                <section class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-plus-circle"></i>
+                        INFORMAÇÕES COMPLEMENTARES
+                    </h2>
+                    
+                    <div class="timeline-item">
+                        <h3 class="item-title">Perfil Profissional</h3>
+                        <p class="item-description">Profissional com formação em administração e em processo de formação em direito, combinando conhecimentos jurídicos e gerenciais. Alto domínio de ferramentas de produtividade Office, com especialização em Excel. Conhecimentos em inteligência artificial e programação web aplicados à solução de problemas empresariais. Experiência prática em gestão de empresas e atuação no mercado de eventos.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Currículo desenvolvido em HTML/CSS - Disponível para download em PDF</p>
+            <p class="no-print">Para melhor resultado na conversão para PDF, use a função "Imprimir" do navegador e selecione "Salvar como PDF"</p>
+        </footer>
+    </div>
+    
+    <!-- Download Button -->
+    <button class="download-btn no-print" id="downloadBtn">
+        <i class="fas fa-download"></i>
+        Baixar como PDF
+    </button>
+    
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            // Explicação para o usuário sobre como salvar como PDF
+            alert('Para salvar como PDF:\n\n1. Clique em "Arquivo" no menu do navegador\n2. Selecione "Imprimir"\n3. Na impressora, escolha "Salvar como PDF"\n4. Ajuste as margens para "Mínimo"\n5. Clique em "Salvar"\n\nOu use o atalho Ctrl+P (Cmd+P no Mac).');
+            
+            // Opção alternativa: abrir a janela de impressão diretamente
+            window.print();
+        });
+        
+        // Adicionar ano atual no footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const footer = document.querySelector('.footer p');
+            if (footer) {
+                footer.innerHTML += ` &copy; ${year} - José Alex Peixoto de Assis`;
+            }
+        });
+    </script>
+</body>
+</html>
